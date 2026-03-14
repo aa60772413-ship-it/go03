@@ -1,0 +1,90 @@
+<?php
+
+    $rows = $Amdin->all();
+    foreach ($rows as $row) :
+
+?>
+
+<?php
+    endforeach;
+?>
+
+to("../back.php")
+
+<?php
+    $from_date = date("Y-m-d", strtotime("-2 day"));
+    $today_date = date("Y-m-d");
+    $div = 4;
+    $now = $_GET['p']??1;
+    $total = $Movie->count(['sh'=>1]," AND `date` BETWEEN '$from_date' AND '$today_date'");
+    $pages = ceil($total/$div);
+    $start = ($now - 1 ) * $div;
+?>
+
+<div class="ct">
+    <?php
+        if ($now > 1) {
+            $pr = $now-1;
+            echo "<a href='?p=$pr'> < </a>";
+        }
+    ?>
+    
+    <?php
+        for ($i=1; $i <= $pages; $i++) { 
+            $size = ($now == $i) ? "24px":"16px";
+            echo "<a style='font-size:{$size}' href='?p=$i'>$i</a>";
+        }
+    ?>
+    <?php
+        if ($now < $pages) {
+            $pr = $now+1;
+            echo "<a href='?p=$pr'> > </a>";
+        }
+    ?>
+</div>
+
+
+<script>
+    let acc = $('#acc').val();
+
+    setInterval
+
+    clearInterval
+    undefined
+
+    $.post('./api/',{},function(){
+        location.href = "back.php"
+
+        location.reload();
+    })
+
+    document.querySelector
+
+    $('.sda').slideDown
+    $('.sda').slideUp
+
+</script>
+
+<input type="button" value="確定">
+
+<input type="submit" value="確認">
+<input type="reset" value="重製">
+<input type="checkbox" name="" id="">
+<?=?>
+<?=$row['']?>
+
+
+<input type="hidden" name="id" value="<?=$_GET['id']?>">
+
+<table class="all">
+
+</table>
+
+<style>
+
+    .sadasd{
+        display: flex;
+        overflow: hidden;
+        flex-wrap: wrap;
+    }
+</style>
